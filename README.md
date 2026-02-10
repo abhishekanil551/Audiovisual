@@ -8,7 +8,7 @@ It allows users to explore trending movies, view detailed information, and save 
 
 ## 🔗 Live Demo
 
-👉 https://audiovisual-git-main-abhishekanil551-gmailcoms-projects.vercel.app/
+👉 https://audiovisual-alpha.vercel.app/
 
 ---
 
