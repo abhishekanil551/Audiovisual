@@ -7,3 +7,11 @@ export async function fetchMovies(category) {
   const data = await res.json()
   return data.results
 }
+
+export async function fetchMovieDetails(id) {
+  const res = await fetch(
+    `${BASE_URL}/movie/${id}?api_key=${API_KEY}`
+  )
+  const data = await res.json()
+  return data
+}

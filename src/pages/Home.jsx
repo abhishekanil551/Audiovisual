@@ -15,6 +15,8 @@ function Home() {
     const trendingData = await fetchMovies("popular")
     const topRatedData = await fetchMovies("top_rated")
     const actionData = await fetchMovies("now_playing")
+    
+    console.log("FIRST MOVIE OBJECT:", trendingData[0])
 
     setTrending(trendingData || [])
     setTopRated(topRatedData || [])
@@ -31,8 +33,8 @@ function Home() {
     )
 
   return (
-    <div>
-      <input
+    <div style={{padding:"3rem",display: "flex", flexDirection: "column"}}>
+      <input style={{padding:"0.1rem",margin:"0.5rem",marginLeft: "auto",marginRight:'2rem'}}
         placeholder="Search movies..."
         value={search}
         onChange={e => setSearch(e.target.value)}
