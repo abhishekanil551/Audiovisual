@@ -20,11 +20,12 @@ body {
   left: 0;
   width: 100%;
   height: 64px;
+
   display: flex;
   align-items: center;
-  justify-content: center; /* This centers the text horizontally */
-  padding: 0 2rem;
-  background: transparent;   
+  justify-content: center;
+
+  background: transparent;
   color: white;
   z-index: 1000;
 }
@@ -61,4 +62,122 @@ body {
   padding: 0.6rem 1rem;
   width: 300px;
   border-radius: 4px;
+}
+/* Hover wrapper */
+.hover-container {
+  position: relative;
+  text-align: center;
+}
+.hover-container {
+  position: relative;
+}
+
+.nav-title {
+  text-decoration: none;
+  color: white;
+  font-family: 'Syncopate', sans-serif;
+  letter-spacing: 12px;
+  font-size: 1.2rem;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  margin-top: 0.6rem;
+  padding: 0.6rem 0;
+
+  min-width: 200px;
+
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+
+  list-style: none;
+  z-index: 1000;
+}
+
+.dropdown li {
+  padding: 0.6rem 1.2rem;
+}
+
+.dropdown li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown li:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+
+/* Title styling */
+.nav-title {
+  margin: 0;
+  font-family: 'Syncopate', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 12px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.hidden-list {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%) scale(0.95);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  list-style: none;
+  padding: 0.6rem 0;
+  margin-top: 0.6rem;
+
+  min-width: 140px;
+  background: rgba(0, 0, 0, 0.35); /* transparent */
+  backdrop-filter: blur(8px);
+
+  border: 1px solid rgba(255, 255, 255, 0.2); /* subtle border */
+  border-radius: 8px;
+
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease,
+    min-width 0.3s ease,
+    visibility 0s linear 2s; /* 🔴 delay hide */
+}
+
+
+.hover-container:hover .hidden-list {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+
+  min-width: 200px;               /* 🔴 width increases */
+  transform: translateX(-50%) scale(1);
+
+  transition-delay: 0s;           /* show immediately */
+}
+
+
+/* Dropdown items */
+.hidden-list li {
+  padding: 0.6rem 1rem;
+}
+
+.hidden-list li a {
+  color: white;
+  text-decoration: none;
+  display: block;
+}
+
+.hidden-list li:hover {
+  background: rgba(255, 255, 255, 0.1);
 }

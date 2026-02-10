@@ -1,28 +1,41 @@
-import { Link } from "react-router-dom";
+import { Link } from "react-router-dom"
+import { useState, useRef } from "react"
 
 function Navbar() {
+  const [open, setOpen] = useState(false)
+  const timerRef = useRef(null)
+
+  const handleEnter = () => {
+    clearTimeout(timerRef.current)
+    setOpen(true)
+  }
+
+  const handleLeave = () => {
+    timerRef.current = setTimeout(() => {
+      setOpen(false)
+    }, 400) 
+  }
+
   return (
     <nav className="navbar">
-      <Link 
-        to="/" 
-        style={{ 
-          textDecoration: "none", 
-          color: "inherit",
-          display: "flex" 
-        }}
+      <div
+        className="hover-container"
+        onMouseEnter={handleEnter}
+        onMouseLeave={handleLeave}
       >
-        <h2 style={{
-          margin: 0,
-          fontFamily: "'Syncopate', sans-serif", 
-          textTransform: "uppercase",
-          letterSpacing: "12px", 
-          fontSize: "1.2rem",
-          cursor: "pointer"
-        }}>
+        <Link to="/" className="nav-title">
           Audiovisual
-        </h2>
-      </Link>
+        </Link>
+
+        {open && (
+          <ul className="dropdown">
+            <li><Link to="/">Home</Link></li>
+            <li><Link to="/favorites">Favorites</Link></li>
+          </ul>
+        )}
+      </div>
     </nav>
-  );
+  )
 }
-export default Navbar;
+
+export default Navbar
