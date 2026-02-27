@@ -1,6 +1,6 @@
 # 🎬 Audiovisual
 
-Audiovisual is a Netflix-style movie browsing web application built with **React + Vite** using real movie data from the **TMDB API**.
+Audiovisual is a movie browsing web application built with **React + Vite** using real movie data from the **TMDB API**.
 
 It allows users to explore trending movies, view detailed information, and save their favorite movies with persistent state.
 
